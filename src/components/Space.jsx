@@ -54,9 +54,6 @@ export default function Space() {
       </header>
 
       <div className="space-table" data-cursor="Chill">
-        {brand.video && (
-          <video className="polaroid space-video" src={brand.video.src} poster={brand.video.poster} autoPlay muted loop playsInline />
-        )}
         {photos.map(([file, caption, w, h]) => (
           <figure className="polaroid" key={file}>
             <img src={`/images/anh/${file}.webp`} alt={caption} width={w} height={h} loading="lazy" />

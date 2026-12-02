@@ -60,7 +60,7 @@ Thêm `?nointro` vào URL để bỏ qua màn intro khi test. Thêm `?static` đ
 
 ## Thay tư liệu thật
 
-- **Video quán:** chép file vào `public/media/`, điền `video: { src, poster }` trong [src/data/brand.js](src/data/brand.js) → tự hiện ở section "Chill đúng nghĩa".
+- **Video quán (TVC):** đã có ở `public/media/` — `tvc-hero.mp4` chạy nền khung ảnh hero (không tiếng), `tvc.mp4` phát có tiếng khi bấm "Xem TVC". Khai báo trong `video` của [src/data/brand.js](src/data/brand.js); để `null` thì hero quay về ảnh. File gốc 4K nằm ở `feeback/` (không đưa lên git).
 - **Ảnh chất lượng cao:** thay file cùng tên trong `public/images/` (ảnh hiện tại trích từ menu PDF, 300–800px).
 
 ## Nối backend sau này

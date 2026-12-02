@@ -7,6 +7,7 @@ import './Hero.css'
 
 export default function Hero() {
   const root = useRef(null)
+  const tvc = useRef(null)
   const status = openStatus()
 
   useGSAP(
@@ -17,7 +18,7 @@ export default function Hero() {
       tl.from(q('h1 .w-in'), { yPercent: 115, rotate: 4, stagger: 0.07 })
         .from(q('.hero-lede, .hero-points li, .hero-ctas, .hero-stats'), { y: 28, autoAlpha: 0, stagger: 0.08, duration: 0.9 }, '-=0.8')
         .from(q('.hero-card'), { clipPath: 'inset(100% 0% 0% 0% round 28px)', duration: 1.3 }, 0.1)
-        .from(q('.hero-card img'), { scale: 1.35, duration: 1.8 }, 0.1)
+        .from(q('.hero-card > *'), { scale: 1.35, duration: 1.8 }, 0.1)
         .from(q('.hero-pop'), { scale: 0, rotate: -40, stagger: 0.12, duration: 1, ease: 'back.out(1.6)' }, 0.7)
       q('.hero-stats b').forEach((el) => tl.add(countUp(el), 0.3))
       introDone.then(() => (reduced ? tl.progress(1) : tl.play()))
@@ -80,8 +81,20 @@ export default function Hero() {
 
       <div className="hero-visual">
         <div className="hero-card" data-depth="0.35" data-cursor="Ngon!">
-          <img src="/images/anh/lau-ban.webp" alt="Những mâm lẩu bò đầy ắp được bưng ra bàn" width="679" height="800" fetchPriority="high" />
+          {brand.video ? (
+            // Giảm chuyển động / ?static: chỉ hiện ảnh bìa, không tự phát
+            <video src={reduced ? undefined : brand.video.loop} poster={brand.video.loopPoster}
+              autoPlay={!reduced} muted loop playsInline preload="auto" aria-hidden="true" />
+          ) : (
+            <img src="/images/anh/lau-ban.webp" alt="Những mâm lẩu bò đầy ắp được bưng ra bàn" width="679" height="800" fetchPriority="high" />
+          )}
         </div>
+        {brand.video && (
+          <button type="button" className="hero-pop hero-play" data-depth="0.5" data-cursor="Xem"
+            onClick={() => (tvc.current.showModal(), tvc.current.querySelector('video').play())}>
+            <i aria-hidden="true" />Xem TVC
+          </button>
+        )}
         <img className="hero-pop hero-dish" data-depth="1.3" src="/images/mon/suon-nui-lua.webp" alt="Sườn bò núi lửa" width="666" height="585" />
         <img className="hero-pop hero-bone" data-depth="0.9" src="/images/mon/ong-tuy.webp" alt="Ống tủy nhất dương" width="525" height="622" />
         <Sticker className="hero-pop hero-sticker" data-depth="1.6" text="MUST TRY • BEST SELLER • BÒ TƠ TƯƠI • " />
@@ -90,6 +103,15 @@ export default function Hero() {
           {status.open ? 'Đang mở · đến 23:00' : `Mở cửa ${brand.hours}`}
         </p>
       </div>
+
+      {brand.video && (
+        <dialog ref={tvc} className="tvc" aria-label={`Video giới thiệu ${brand.name}`}
+          onClose={() => tvc.current.querySelector('video').pause()}
+          onClick={(e) => e.target === tvc.current && tvc.current.close()}>
+          <video src={brand.video.src} poster={brand.video.poster} controls playsInline preload="none" />
+          <button type="button" className="tvc-close" onClick={() => tvc.current.close()} aria-label="Đóng video">×</button>
+        </dialog>
+      )}
     </section>
   )
 }
