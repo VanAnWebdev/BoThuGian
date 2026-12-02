@@ -1,48 +1,40 @@
-.menu {
+/* Khối giới thiệu thực đơn trên trang chủ (thực đơn đầy đủ ở /thuc-don/) */
+.mt {
   padding-block: clamp(96px, 12vw, 180px);
   background: var(--green); color: var(--on-green);
   border-radius: 48px 48px 0 0;
+  overflow: hidden;
 }
-.menu-head { position: relative; display: grid; gap: 12px; }
-.menu-head h2 { font-size: var(--step-4); }
-.menu-head .lead { color: var(--on-green-soft); }
-.menu-sticker { position: absolute; right: 0; top: -20px; width: 136px; }
+.mt-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+.mt-text { position: relative; display: grid; gap: 20px; justify-items: start; }
+.mt-text h2 { font-size: var(--step-3); color: var(--cream); }
+.mt-text .lead { color: var(--on-green-soft); max-width: 30em; }
+.mt-cats { display: flex; flex-wrap: wrap; gap: 8px; }
+.mt-cats a {
+  display: block; padding: 8px 16px; border-radius: 999px;
+  background: rgb(245 241 216 / 0.08); color: var(--cream); text-decoration: none; font-weight: 600;
+  transition: background-color 0.2s, color 0.2s;
+}
+.mt-cats a:hover { background: var(--orange); color: var(--green); }
+.mt-mascot { position: absolute; right: 0; bottom: -24px; width: clamp(110px, 11vw, 160px); height: auto; pointer-events: none; }
 
-.menu-tabs {
-  position: relative; display: flex; flex-wrap: wrap; gap: 4px; /* xuống dòng: luôn thấy đủ 12 nhóm */
-  margin-top: 40px; padding: 6px;
-  border-radius: 28px; background: rgb(244 239 227 / 0.08);
+/* Bốn trang menu xếp chồng, xoè ra khi rê chuột */
+.mt-pages { position: relative; display: block; height: clamp(420px, 44vw, 620px); }
+.mt-page {
+  position: absolute; top: 0; width: 46%; height: auto; border-radius: 12px;
+  box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.6);
+  transition: rotate 0.5s var(--ease-out), translate 0.5s var(--ease-out);
 }
-.menu-tabs button {
-  position: relative; z-index: 1; flex: none;
-  min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px;
-  background: none; color: var(--on-green); cursor: pointer;
-  font: 500 var(--step-0) var(--sans);
-  transition: color 0.3s;
-}
-.menu-tabs button:hover { color: var(--clay); }
-.menu-tabs button[aria-selected='true'] { color: var(--green); }
-.menu-pill { position: absolute; left: 0; top: 0; width: 0; height: 0; border-radius: 999px; background: var(--orange); }
+.mt-page:nth-child(1) { left: 0; top: 8%; rotate: -8deg; }
+.mt-page:nth-child(2) { left: 18%; rotate: -2deg; }
+.mt-page:nth-child(3) { left: 36%; top: 4%; rotate: 4deg; }
+.mt-page:nth-child(4) { left: 54%; top: 10%; rotate: 9deg; }
+.mt-pages:hover .mt-page:nth-child(1) { translate: -24px 0; rotate: -12deg; }
+.mt-pages:hover .mt-page:nth-child(4) { translate: 24px 0; rotate: 13deg; }
 
-.menu-list {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(32px, 6vw, 96px);
-  margin-top: 40px; min-height: 420px; align-content: start;
-}
-.menu-item {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
-  margin-inline: -16px; padding: 18px 16px; border-radius: 16px;
-  transition: background-color 0.25s;
-}
-.menu-item:hover { background: rgb(244 239 227 / 0.06); }
-.menu-item h3 { font: 500 var(--step-1) / 1.3 var(--display); letter-spacing: -0.01em; transition: color 0.25s; }
-.menu-item p { margin-top: 4px; font-size: var(--step--1); color: var(--on-green-soft); }
-.menu-tag { color: var(--leaf); font-weight: 600; }
-.menu-price { font: 500 var(--step-1) var(--display); color: var(--clay); white-space: nowrap; }
-.menu-item:hover h3 { color: var(--clay); }
-
-@media (max-width: 760px) {
-  .menu { border-radius: 28px 28px 0 0; }
-  .menu-sticker { width: 84px; top: -64px; }
-  .menu-list { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+@media (max-width: 960px) {
+  .mt { border-radius: 28px 28px 0 0; }
+  .mt-inner { grid-template-columns: minmax(0, 1fr); }
+  .mt-pages { height: 82vw; }
+  .mt-mascot { width: 96px; bottom: -8px; }
 }

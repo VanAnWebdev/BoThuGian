@@ -3,12 +3,12 @@ import { gsap, useGSAP, reduced, countUp } from '../lib/motion.js'
 import { brand } from '../data/brand.js'
 import './Space.css'
 
-// Ảnh trong menu, bày như ảnh chụp rải trên bàn nhậu rồi xếp lại khi cuộn
+// Ảnh không gian quán (cắt từ TVC), bày như ảnh chụp rải trên bàn rồi xếp lại khi cuộn
 const photos = [
-  ['noi-nhung', 'Bò nhúng ba vị', 591, 800, -14, -26],
-  ['lau-noi-tam', 'Lẩu bò nội tâm', 530, 800, 9, -8],
-  ['bo-nuong', 'Bò tơ nướng than', 564, 800, -7, 10],
-  ['suon-que', 'Sườn que nướng', 448, 800, 15, 28],
+  ['bien-hieu', 'Biển hiệu 128 Tố Hữu', -14, -26],
+  ['san-vuon', 'Sân vườn xanh mát', 9, -8],
+  ['phuc-vu', 'Lẩu nóng ra tận bàn', -7, 10],
+  ['bep-ra-mon', 'Bếp ra món liên tục', 15, 28],
 ]
 
 // Chủ đề khách nhắc trong đánh giá Google Maps (đếm ngày 23/10/2026)
@@ -26,7 +26,7 @@ export default function Space() {
       if (reduced) return
       // Ảnh từ hai bên bay vào, xoay lệch → xếp gọn khi tới giữa màn hình
       q('.polaroid').forEach((el, i) => {
-        const [, , , , rot, x] = photos[i] ?? [0, 0, 0, 0, 0, 0]
+        const [, , rot, x] = photos[i] ?? [0, 0, 0, 0]
         gsap.fromTo(el, { rotate: rot * 2, xPercent: x * 6, y: 160 }, {
           rotate: rot * 0.35, xPercent: 0, y: 0, ease: 'power2.out',
           scrollTrigger: { trigger: q('.space-table')[0], start: 'top bottom', end: 'center 60%', scrub: 1 },
@@ -54,9 +54,9 @@ export default function Space() {
       </header>
 
       <div className="space-table" data-cursor="Chill">
-        {photos.map(([file, caption, w, h]) => (
+        {photos.map(([file, caption]) => (
           <figure className="polaroid" key={file}>
-            <img src={`/images/anh/${file}.webp`} alt={caption} width={w} height={h} loading="lazy" />
+            <img src={`/images/khong-gian/${file}.webp`} alt={caption} width="880" height="1100" loading="lazy" />
             <figcaption>{caption}</figcaption>
           </figure>
         ))}

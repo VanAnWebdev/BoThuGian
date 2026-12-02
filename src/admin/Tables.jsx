@@ -37,7 +37,7 @@ export default function Tables() {
       <ul className="qrgrid">
         {Array.from({ length: settings.tables }, (_, i) => i + 1).map((t) => (
           <li key={t} className="qrcard" data-table={t}>
-            <img src="/images/logo.webp" alt="" width="640" height="543" />
+            <img src="/images/logo.webp" alt="" width="560" height="493" />
             <b className="num">Bàn {String(t).padStart(2, '0')}</b>
             <QR text={base + t} size={150} label={`Mã QR gọi món bàn ${t}`} />
             <span>Quét để xem thực đơn & gọi món</span>

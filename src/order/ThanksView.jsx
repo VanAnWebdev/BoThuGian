@@ -24,7 +24,7 @@ export default function ThanksView({ table, bill }) {
   if (sent || !bill || bill.feedbackDone) {
     return (
       <div className="thanks">
-        <img src="/images/logo.webp" alt="" width="640" height="543" />
+        <img src="/images/logo.webp" alt="" width="560" height="493" />
         <h1>Cảm ơn bạn!</h1>
         <p>Góp ý của bạn giúp quán làm tốt hơn mỗi ngày. Hẹn gặp lại ở 128 Tố Hữu nhé.</p>
         <a className="btn" href="/#dat-ban">Đặt bàn lần sau</a>

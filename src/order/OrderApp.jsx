@@ -53,7 +53,7 @@ function TableApp({ table }) {
   return (
     <div className="app">
       <header className="app-head">
-        <a href="/" className="app-logo" aria-label="Bò Thư Giãn"><img src="/images/logo.webp" alt="" width="640" height="543" /></a>
+        <a href="/" className="app-logo" aria-label="Bò Thư Giãn"><img src="/images/logo.webp" alt="" width="560" height="493" /></a>
         <div className="app-table">
           <span>Bàn</span>
           <b className="num">{String(table).padStart(2, '0')}</b>
@@ -87,7 +87,7 @@ function NoTable({ max }) {
   const [n, setN] = useState('')
   return (
     <div className="app notable">
-      <img src="/images/logo.webp" alt="Bò Thư Giãn" width="640" height="543" />
+      <img src="/images/logo.webp" alt="Bò Thư Giãn" width="560" height="493" />
       <h1>Quét mã QR trên bàn để gọi món</h1>
       <p>Mỗi bàn có một mã QR riêng. Nếu không quét được, nhập số bàn của bạn:</p>
       <form onSubmit={(e) => (e.preventDefault(), (location.search = `?ban=${n}`))}>

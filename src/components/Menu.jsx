@@ -1,88 +1,49 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { gsap, useGSAP, reduced } from '../lib/motion.js'
-import { menu, formatPrice } from '../data/menu.js'
-import { Sticker } from './ui.jsx'
+import { menu } from '../data/menu.js'
+import { pageImg } from '../data/menuPages.js'
+import { Btn } from './ui.jsx'
 import './Menu.css'
 
-const count = menu.reduce((n, g) => n + g.items.length, 0)
+const dishes = menu.filter((g) => g.id !== 'do-uong').reduce((n, g) => n + g.items.length, 0)
+// Bốn trang menu in làm "mặt tiền" cho trang thực đơn
+const covers = [[12, 'Sườn bò nướng'], [19, 'Set nhúng lẩu 2 ngăn'], [4, 'Nem chua bò tơ'], [21, 'Lẩu bò nội tâm']]
 
+// Trang chủ chỉ giới thiệu; thực đơn đầy đủ nằm ở trang riêng /thuc-don/
 export default function Menu() {
   const root = useRef(null)
-  const pill = useRef(null)
-  const tabs = useRef([])
-  const first = useRef(true)
-  const [cat, setCat] = useState(0)
-  const group = menu[cat]
 
   useGSAP(
     () => {
-      // Tab xuống dòng khi hẹp → pill trượt cả ngang lẫn dọc; đổi cỡ màn hình thì đặt lại
-      const place = (duration) => {
-        const tab = tabs.current[cat]
-        gsap.to(pill.current, { x: tab.offsetLeft, y: tab.offsetTop, width: tab.offsetWidth, height: tab.offsetHeight, duration, ease: 'power3.out' })
-      }
-      place(first.current || reduced ? 0 : 0.5)
-      const onResize = () => place(0)
-      addEventListener('resize', onResize)
-      const cleanup = () => removeEventListener('resize', onResize)
-      if (reduced) return cleanup
-      // Món hiện lần lượt: lần đầu khi cuộn tới, sau đó mỗi lần đổi tab
-      gsap.from('.menu-item', {
-        y: 28, autoAlpha: 0, stagger: 0.035, duration: 0.6, ease: 'power3.out',
-        scrollTrigger: first.current ? { trigger: '.menu-list', start: 'top bottom' } : undefined,
-      })
-      first.current = false
-      return cleanup
+      if (reduced) return
+      gsap
+        .timeline({ scrollTrigger: { trigger: root.current, start: 'top 70%' } })
+        .from('.mt-text > *', { y: 36, autoAlpha: 0, stagger: 0.08, duration: 0.9, ease: 'power3.out' })
+        .from('.mt-page', { y: 120, rotate: (i) => [-8, 6, -4, 8][i], autoAlpha: 0, stagger: 0.1, duration: 1.1, ease: 'power4.out' }, 0.1)
+        .from('.mt-mascot', { y: 60, autoAlpha: 0, duration: 0.9, ease: 'back.out(1.6)' }, 0.5)
     },
-    { scope: root, dependencies: [cat] },
+    { scope: root },
   )
 
   return (
-    <section id="thuc-don" className="menu" ref={root} aria-labelledby="menu-title">
-      <div className="wrap">
-        <header className="menu-head">
-          <h2 id="menu-title">Thực đơn</h2>
-          <p className="lead">{count} món, {menu.length} nhóm. Giá tính bằng đồng, chưa gồm VAT.</p>
-          <Sticker className="menu-sticker" text={`${count} MÓN • BÒ TƠ TƯƠI • ${count} MÓN • BÒ TƠ TƯƠI • `} />
-        </header>
-
-        <div className="menu-tabs" role="tablist" aria-label="Nhóm món">
-          <span className="menu-pill" ref={pill} aria-hidden="true" />
-          {menu.map((g, i) => (
-            <button
-              key={g.id}
-              ref={(el) => (tabs.current[i] = el)}
-              type="button"
-              role="tab"
-              id={`tab-${g.id}`}
-              aria-selected={i === cat}
-              aria-controls="menu-panel"
-              onClick={() => setCat(i)}
-            >
-              {g.name}
-            </button>
-          ))}
-        </div>
-
-        <div id="menu-panel" role="tabpanel" aria-labelledby={`tab-${group.id}`}>
-          <ul className="menu-list" key={group.id}>
-            {group.items.map((it, i) => (
-              <li className="menu-item" key={i}>
-                <div>
-                  <h3>{it.name}</h3>
-                  {(it.tag || it.note) && (
-                    <p>
-                      {it.tag && <span className="menu-tag">{it.tag}</span>}
-                      {it.tag && it.note && ' · '}
-                      {it.note}
-                    </p>
-                  )}
-                </div>
-                <span className="menu-price num">{formatPrice(it.price)}{it.unit}</span>
-              </li>
-            ))}
+    <section id="thuc-don" className="mt" ref={root} aria-labelledby="mt-title">
+      <div className="mt-inner wrap">
+        <div className="mt-text">
+          <h2 id="mt-title">Hơn {Math.floor(dishes / 10) * 10} món bò tươi</h2>
+          <p className="lead">
+            Khai vị, gỏi, hấp, nướng, sườn bò, chiên xào, um, bò nhúng, lẩu, cơm, đồ uống. Xem đầy đủ món và giá ở trang thực đơn.
+          </p>
+          <ul className="mt-cats">
+            {menu.map((g) => <li key={g.id}><a href={`/thuc-don/#${g.id}`}>{g.name}</a></li>)}
           </ul>
+          <Btn href="/thuc-don/" data-cursor="Xem">Xem toàn bộ thực đơn</Btn>
+          <img className="mt-mascot" src="/images/mascot/viet-mon.webp" alt="" width="349" height="520" loading="lazy" />
         </div>
+        <a className="mt-pages" href="/thuc-don/" aria-label="Mở trang thực đơn" data-cursor="Xem menu">
+          {covers.map(([n, alt]) => (
+            <img key={n} className="mt-page" src={pageImg(n)} alt={`Trang menu: ${alt}`} width="1100" height="1556" loading="lazy" />
+          ))}
+        </a>
       </div>
     </section>
   )

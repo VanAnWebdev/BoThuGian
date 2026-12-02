@@ -29,7 +29,7 @@ export default function AdminApp() {
   return (
     <div className="adm">
       <aside className="adm-side">
-        <a href="/" className="adm-logo" aria-label="Về trang Bò Thư Giãn"><img src="/images/logo.webp" alt="" width="640" height="543" /></a>
+        <a href="/" className="adm-logo" aria-label="Về trang Bò Thư Giãn"><img src="/images/logo.webp" alt="" width="560" height="493" /></a>
         <nav aria-label="Quản lý">
           {TABS.map(([id, label]) => (
             <a key={id} href={`#${id}`} aria-current={tab === id ? 'page' : undefined}>

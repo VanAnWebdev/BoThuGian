@@ -109,3 +109,24 @@ Nhóm: Khai vị · Gỏi · Hấp · Nướng · Sườn bò nướng · Chiên
 - Chọn logo chính thức; file logo vector (SVG/AI).
 - Xác nhận giá + tên món sau khi sửa lỗi menu.
 - Zalo OA / số Zalo đặt bàn (nếu có).
+
+
+## 9. Góp ý của quán về website (03/12/2026 — `feeback/Feedback website.docx`)
+
+| # | Góp ý | Đã làm |
+| --- | --- | --- |
+| 1 | Thay logo | Logo mới chỉ có đầu bò + chữ (`nguon/logo/logo-dau-bo.png`) ở header, intro, footer, favicon, trang gọi món, quản lý |
+| 2 | Hero thành GIF cắt từ TVC, như Tian Long | Video TVC tràn toàn màn hình, chữ giữa; tạm dùng mp4 cắt từ TVC, quán gửi GIF thì thay file |
+| 3 | Đổi ảnh & chữ "Ba chữ vàng" (nghe như chỉ bán lẩu) | Bỏ True taste / Relaxed mind / Pure heart; Tươi: ảnh bò trên thớt + câu mới (**chờ quán duyệt**); Chill: ảnh khách quây quần + câu của quán; Tâm: ảnh bàn món (đã cắt bỏ watermark "Quán Ngon Đà Thành") |
+| 4 | Bỏ "Thớt bò dài 1 mét" | Đã bỏ |
+| 5 | Thêm tiêu đề cho Nem chua | "Đặc sản xứ Quảng" |
+| 6 | Bỏ khối đóng gói/giỏ quà và khối tạp chí | Đã bỏ |
+| 7 | Thực đơn sang trang riêng, có hình món | Trang `/thuc-don/`: trang menu in theo nhóm (bấm phóng to) + bảng giá dạng chữ |
+| 8 | "Chill đúng nghĩa" phải là ảnh không gian | 4 ảnh cắt từ TVC: biển hiệu, sân vườn, lẩu ra bàn, bếp ra món |
+| 9 | Lồng mascot | 8 mascot ở `public/images/mascot/` (file gốc `nguon/mascot/`): cầm nem (Nem chua), viết món (khối thực đơn, cuối trang thực đơn), bưng món (đầu trang thực đơn), mời vào (đặt bàn), like (footer) |
+| 10 | Tham khảo Tian Long, Madame Lân | Hero video, trang thực đơn kiểu menu in + thanh nhóm món cam dính trên |
+
+⚠️ Còn phải quán xử lý:
+- Menu in (dùng trên trang thực đơn) còn **logo mascot cũ** ở góc mọi trang và chữ **"A Phệ"** ở trang 6, 17, 22 → cần bản menu thiết kế mới.
+- TVC có cảnh neon **"LOVE BBQ – LOVE 2PHE"** (giây 32–33): video nền đã cắt bỏ đoạn này, nhưng bản TVC đầy đủ (nút "Xem TVC") vẫn còn.
+- Ảnh "Tâm" lấy từ trang Quán Ngon Đà Thành → xin ảnh gốc của quán.

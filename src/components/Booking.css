@@ -4,7 +4,9 @@
   gap: clamp(40px, 6vw, 112px); align-items: start;
 }
 
-.book-info { display: grid; gap: 24px; }
+.book-info { position: relative; display: grid; gap: 24px; }
+/* Mascot ló đầu lên trên mép thẻ đặt bàn */
+.book-mascot { position: absolute; right: 24px; top: 0; translate: 0 -78%; width: clamp(96px, 9vw, 130px); height: auto; pointer-events: none; }
 .book-info h2 { font-size: var(--step-4); }
 .book-status { display: flex; align-items: center; gap: 12px; font-weight: 500; color: #7a4a14; }
 .book-status i { width: 12px; height: 12px; border-radius: 50%; background: var(--clay); }
@@ -73,5 +75,5 @@
 @media (max-width: 960px) {
   .book-inner { grid-template-columns: minmax(0, 1fr); }
   .book-facts { grid-template-columns: minmax(0, 1fr); }
-  .book-card { position: static; }
+  .book-card { position: relative; top: auto; margin-top: 90px; }
 }

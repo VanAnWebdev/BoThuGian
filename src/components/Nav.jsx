@@ -3,20 +3,25 @@ import { gsap, ScrollTrigger, useGSAP, lenis } from '../lib/motion.js'
 import { brand } from '../data/brand.js'
 import './Nav.css'
 
-const links = [
-  ['#top', 'Trang chủ'],
-  ['#gioi-thieu', 'Giới thiệu'],
-  ['#mon-ngon', 'Món ngon'],
-  ['#thuc-don', 'Thực đơn'],
-  ['#dat-ban', 'Đặt bàn'],
+// [id section trên trang chủ, nhãn]; Thực đơn là trang riêng
+const LINKS = [
+  ['top', 'Trang chủ'],
+  ['gioi-thieu', 'Giới thiệu'],
+  ['mon-ngon', 'Món ngon'],
+  ['thuc-don', 'Thực đơn'],
+  ['dat-ban', 'Đặt bàn'],
 ]
+const MENU_PAGE = LINKS.findIndex(([id]) => id === 'thuc-don')
 
-export default function Nav() {
+// page="home": link cuộn trong trang · page="menu": link quay về trang chủ, tô sẵn mục Thực đơn
+export default function Nav({ page = 'home' }) {
+  const home = page === 'home'
+  const links = LINKS.map(([id, label]) => [id === 'thuc-don' ? '/thuc-don/' : home ? `#${id}` : `/#${id}`, label])
   const root = useRef(null)
   const pill = useRef(null)
   const items = useRef([])
-  const [active, setActive] = useState(0)
-  const [pillAt, setPillAt] = useState(0)
+  const [active, setActive] = useState(home ? 0 : MENU_PAGE)
+  const [pillAt, setPillAt] = useState(home ? 0 : MENU_PAGE)
   const [open, setOpen] = useState(false)
 
   // Viên pill mờ trượt theo mục đang rê chuột, không thì nằm dưới mục đang xem (mục này tô cam bằng CSS)
@@ -34,8 +39,9 @@ export default function Nav() {
   useGSAP(
     () => {
       // Mục đang xem = section cuối cùng có mép trên đã qua giữa màn hình (đo trực tiếp, không phụ thuộc thứ tự trigger)
-      const sections = links.map(([href]) => document.querySelector(href))
+      const sections = home ? LINKS.map(([id]) => (id === 'thuc-don' ? null : document.getElementById(id))) : []
       const pickActive = () => {
+        if (!home) return
         const mid = innerHeight / 2
         setActive(sections.reduce((cur, el, i) => (el && el.getBoundingClientRect().top <= mid ? i : cur), 0))
       }
@@ -66,8 +72,8 @@ export default function Nav() {
 
   return (
     <header className={`nav${open ? ' is-open' : ''}`} ref={root}>
-      <a href="#top" className="nav-logo" aria-label={`${brand.name} — về đầu trang`}>
-        <img src="/images/logo.webp" alt="" width="640" height="543" />
+      <a href={home ? '#top' : '/'} className="nav-logo" aria-label={`${brand.name} — về đầu trang`}>
+        <img src="/images/logo.webp" alt="" width="560" height="493" />
       </a>
 
       <nav className="nav-links" aria-label="Điều hướng chính" onMouseLeave={() => setPillAt(active)}>

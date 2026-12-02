@@ -17,6 +17,11 @@ export const brand = {
   // ⚠️ Thông tin chuyển khoản MINH HOẠ cho giao diện thanh toán — thay bằng tài khoản thật của quán
   bank: { name: 'Ngân hàng (cập nhật)', account: '0000 0000 0000', holder: 'BO THU GIAN' },
   // TVC của quán (nguồn: feeback/tvc bò thư giãn.mp4, 4K HEVC → nén lại cho web)
-  // loop: bản cắt dọc 4:5, không tiếng, chạy nền hero · src: bản đầy đủ 720p có tiếng, chỉ tải khi bấm xem
-  video: { loop: '/media/tvc-hero.mp4', loopPoster: '/media/tvc-hero.jpg', src: '/media/tvc.mp4', poster: '/media/tvc.jpg' },
+  // loop: đoạn cắt (bỏ cảnh neon tên cũ "2PHE" và logo cuối), không tiếng, chạy nền hero; bản dọc cho điện thoại
+  // src: bản đầy đủ 720p có tiếng, chỉ tải khi bấm "Xem TVC"
+  video: {
+    loop: { src: '/media/tvc-loop.mp4', poster: '/media/tvc-loop.jpg' },
+    loopPortrait: { src: '/media/tvc-loop-doc.mp4', poster: '/media/tvc-loop-doc.jpg' },
+    src: '/media/tvc.mp4', poster: '/media/tvc.jpg',
+  },
 }

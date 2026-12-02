@@ -20,17 +20,20 @@ npm test         # test logic giờ mở cửa / đặt bàn (node:test, không 
 │   └── logo/
 ├── scripts/build-lucky-chunks-vn.py  # dựng lại font tiếng Việt từ nguon/font/lucky-chunks
 ├── public/
-│   ├── favicon-v2.png      # icon tab: đầu bò đầu bếp (đổi tên file để trình duyệt bỏ cache icon cũ)
+│   ├── favicon-v3.png      # icon tab: logo đầu bò (đổi tên file mỗi lần thay để trình duyệt bỏ cache)
 │   ├── fonts/lucky-chunks-vn.woff2  # Lucky Chunks đã bổ sung dấu tiếng Việt (tiêu đề)
 │   └── images/
 │       ├── logo.png        # logo gốc đã tách nền (dùng cho in ấn / og:image)
 │       ├── logo.webp       # bản nhẹ cho thanh điều hướng
 │       ├── dau-bep.webp    # chân dung đầu bếp (trang 11 menu)
 │       ├── nem-chua/       # ảnh section Nem chua (xuất từ nguon/, WebP)
-│       ├── thot/           # 5 phần thịt của "thớt bò 1 mét" (hero)
+│       ├── thuc-don/       # trang menu in (PDF) cho trang /thuc-don/
+│       ├── mascot/         # 8 tư thế mascot bò đầu bếp
+│       ├── khong-gian/     # ảnh không gian (cắt từ TVC + ảnh quán gửi)
 │       └── mon/            # ảnh món cắt nền + khói (trích từ menu PDF)
 └── src/
     ├── main.jsx · App.jsx  # ghép các section theo thứ tự trang
+    ├── thucdon/            # trang /thuc-don/: menu in theo nhóm + bảng giá (MenuPage.jsx)
     ├── data/
     │   ├── brand.js        # địa chỉ, giờ, hotline, link — sửa 1 chỗ dùng mọi nơi
     │   └── menu.js         # 12 nhóm, 75 món + 3 món "phải thử"
@@ -47,11 +50,10 @@ npm test         # test logic giờ mở cửa / đặt bàn (node:test, không 
         ├── Hero            # chữ trồi từng từ, ảnh + món cắt nền parallax theo chuột
         ├── Marquee         # băng chữ chạy theo vận tốc cuộn
         ├── Story           # Ba chữ vàng: ghim + lật Tươi → Chill → Tâm
-        ├── Board           # Thớt bò 1 mét: ghim + trượt ngang + thước cm
         ├── NemChua         # nem chua bò tơ: cách làm, đóng gói mang về, bài báo Travel+
         ├── Signature       # món phải thử so le, xoay theo cuộn, nghiêng 3D theo chuột
         ├── Space           # ảnh polaroid bay vào xếp lại, số đếm đánh giá
-        ├── Menu            # tab 12 nhóm, pill trượt, món hiện lần lượt
+        ├── Menu            # khối giới thiệu thực đơn, dẫn sang trang /thuc-don/
         ├── Booking         # form đặt bàn + bản đồ + trạng thái mở cửa
         └── Footer          # tên quán trồi từng chữ
 ```

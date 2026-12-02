@@ -6,7 +6,6 @@ import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
 import Marquee from './components/Marquee.jsx'
 import Story from './components/Story.jsx'
-import Board from './components/Board.jsx'
 import Signature from './components/Signature.jsx'
 import NemChua from './components/NemChua.jsx'
 import Space from './components/Space.jsx'
@@ -34,7 +33,6 @@ export default function App() {
         <Hero />
         <Marquee />
         <Story />
-        <Board />
         <Signature />
         <NemChua />
         <Space />

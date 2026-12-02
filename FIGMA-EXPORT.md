@@ -10,6 +10,8 @@ Mỗi màn có một URL dán thẳng vào html.to.design. Tham số `?demo=<tr�
 
 Landing (đã nhập): `https://bothugian.vercel.app/?static` — khung 1440 và 390.
 
+Thực đơn (trang riêng từ 03/12/2026): `https://bothugian.vercel.app/thuc-don/` — khung 1440 và 390.
+
 Gọi món — khung rộng 390px:
 
 | Frame | URL |

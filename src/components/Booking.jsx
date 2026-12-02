@@ -78,6 +78,7 @@ export default function Booking() {
         </div>
 
         <div className="book-card">
+          <img className="book-mascot" src="/images/mascot/moi-vao.webp" alt="" width="372" height="520" loading="lazy" />
           {message ? (
             <div className="book-done" role="status">
               <h3>Gần xong rồi!</h3>

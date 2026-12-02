@@ -2,22 +2,23 @@ import { useRef } from 'react'
 import { gsap, useGSAP, DESKTOP, MOBILE } from '../lib/motion.js'
 import './Story.css'
 
-// "Ba chữ vàng" trang 2 menu
+// "Ba chữ vàng" — chữ & ảnh theo góp ý của quán (feeback/Feedback website.docx, mục 3)
 const steps = [
   {
-    word: 'Tươi', en: 'True taste',
-    text: 'Nói không với đông lạnh dài ngày. Quán chỉ chọn bò tươi rói về mỗi ngày để giữ vị ngọt tự nhiên, đậm đà và mọng nước trong từng thớ thịt.',
-    img: '/images/mon/thit-tuoi.webp', w: 727, h: 430, alt: 'Đĩa thịt bò tơ tươi thái mỏng', cutout: true,
+    word: 'Tươi',
+    // Câu viết lại để không nghe như quán chỉ bán lẩu — cần quán duyệt
+    text: 'Bò tơ tươi về mỗi ngày, không trữ đông. Từ đó quán chế biến thành đủ món: nướng, xào, hấp, um, nhúng, lẩu, để mỗi lần ghé bạn lại có món bò mới để thử.',
+    img: '/images/anh/bo-tuoi-thot.webp', w: 880, h: 1100, alt: 'Tảng bò tươi đặt trên thớt gỗ cùng rau củ',
   },
   {
-    word: 'Chill', en: 'Relaxed mind',
-    text: 'Đúng như cái tên Thư Giãn: từ không gian, tiếng nhạc đến cách phục vụ đều để bạn rũ bỏ áp lực, tận hưởng khoảnh khắc ở đây và bây giờ.',
-    img: '/images/anh/noi-nhung.webp', w: 591, h: 800, alt: 'Ba nồi nước nhúng bốc khói trên bếp than nhỏ',
+    word: 'Chill',
+    text: 'Có những ngày, điều mình cần chỉ đơn giản là một bữa ăn ngon, một không gian xanh mát và vài người bạn để cùng trò chuyện. Ngồi xuống, gọi vài món bò yêu thích, thưởng thức món ngon và tận hưởng những phút giây thật thoải mái bên nhau.',
+    img: '/images/khong-gian/an-quay-quan.webp', w: 1200, h: 1300, alt: 'Nhóm khách ngồi quây quần ăn uống trong sân vườn của quán',
   },
   {
-    word: 'Tâm', en: 'Pure heart',
+    word: 'Tâm',
     text: 'Sạch sẽ, an toàn và tử tế. Từng món ăn, từng chén nước chấm độc quyền được chăm chút như nấu cho chính người thân.',
-    img: '/images/anh/dau-bep.webp', w: 583, h: 800, alt: 'Đầu bếp của quán nâng nguyên giàn xương sườn bò tươi',
+    img: '/images/anh/mam-mon.webp', w: 880, h: 1100, alt: 'Bàn ăn với đĩa bò tơ tái, gỏi và nồi lẩu nóng',
   },
 ]
 
@@ -84,10 +85,10 @@ export default function Story() {
         <div className="story-steps">
           {steps.map((s) => (
             <article className="story-step" key={s.word}>
-              <figure className={`story-fig${s.cutout ? ' is-cutout' : ''}`}>
+              <figure className="story-fig">
                 <img src={s.img} alt={s.alt} width={s.w} height={s.h} loading="lazy" />
               </figure>
-              <h3 className="story-word">{s.word}<small>{s.en}</small></h3>
+              <h3 className="story-word">{s.word}</h3>
               <p className="story-desc lead">{s.text}</p>
             </article>
           ))}

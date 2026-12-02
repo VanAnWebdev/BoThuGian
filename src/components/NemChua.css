@@ -19,36 +19,16 @@
 }
 .nem-price { font: 400 var(--step-3) / 1 var(--display); color: var(--orange-ink); }
 
-.nem-pack {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(20px, 3vw, 48px); margin-top: clamp(72px, 9vw, 140px);
-}
-.nem-pack figure { margin: 0; }
-.nem-pack figure:nth-child(2) { margin-top: clamp(40px, 8vw, 120px); }
-.nem-pack-img { aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; }
-.nem-pack-img img { width: 100%; height: 112%; object-fit: cover; }
-.nem-pack figcaption { margin-top: 18px; display: grid; gap: 6px; }
-.nem-pack h3 { font-size: var(--step-2); }
-.nem-pack p { color: var(--ink-soft); }
-
-.nem-press { margin-top: clamp(72px, 9vw, 140px); }
-.nem-press-inner {
-  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 80px); align-items: center;
-  padding: clamp(28px, 4vw, 64px); border-radius: 48px;
-  background: var(--green); color: var(--on-green);
-}
-.nem-mag { width: 100%; border-radius: 12px; rotate: -3deg; box-shadow: 0 24px 48px -12px rgb(0 0 0 / 0.45); }
-.nem-quote { margin: 0; display: grid; gap: 20px; }
-.nem-press-label { font-size: var(--step--1); font-weight: 700; letter-spacing: 0.02em; color: var(--orange); }
-.nem-quote-text { font: 800 clamp(1.25rem, 0.9rem + 1.2vw, 2rem) / 1.3 var(--display); }
-.nem-quote footer { color: var(--on-green-soft); }
+.nem-head { display: grid; justify-items: center; gap: 12px; margin-bottom: clamp(40px, 6vw, 80px); text-align: center; }
+.nem-head h2 { font-size: var(--step-4); }
+.nem-head .lead { max-width: 34em; }
+.nem-kicker { font-weight: 700; color: var(--orange-ink); }
+.nem-text { position: relative; }
+.nem-text h3 { font-size: var(--step-3); }
+.nem-mascot { position: absolute; right: -2%; bottom: -10px; width: clamp(110px, 12vw, 170px); height: auto; pointer-events: none; }
 
 @media (max-width: 960px) {
-  .nem-top, .nem-press-inner { grid-template-columns: minmax(0, 1fr); }
+  .nem-top { grid-template-columns: minmax(0, 1fr); }
   .nem-dish { width: min(100%, 520px); }
   .nem-sticker { width: 96px; right: -2%; }
-  .nem-pack { grid-template-columns: minmax(0, 1fr); }
-  .nem-pack figure:nth-child(2) { margin-top: 0; }
-  .nem-press-inner { border-radius: 28px; }
 }
