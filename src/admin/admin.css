@@ -36,7 +36,13 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--paper); font-size
 
 /* Sơ đồ bàn */
 .tablemap { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
-.tbl { display: grid; gap: 2px; padding: 10px 12px; border-radius: 14px; background: var(--paper); font-size: 0.75rem; border: 2px solid transparent; }
+.tbl { width: 100%; height: 100%; min-height: 106px; display: grid; align-content: start; gap: 2px; padding: 10px 12px; border-radius: 14px; background: var(--paper); color: var(--ink); text-align: left; font: 400 0.75rem/1.6 var(--sans); border: 2px solid transparent; cursor: pointer; }
+.tbl:hover { border-color: var(--green); }
+.tbl[aria-pressed='true'] { outline: 3px solid var(--green); outline-offset: 1px; }
+.table-detail { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 20px; margin-top: 20px; border: 1px solid var(--green); border-radius: 18px; background: var(--paper); }
+.table-detail > div { flex: 1; min-width: 190px; }
+.table-detail h2 { font-size: var(--step-1); }
+.table-detail p { margin-top: 6px; font-size: var(--step--1); }
 .tbl b { font: 400 1.4rem/1 var(--display); }
 .tbl.is-busy { background: #fff1dc; border-color: #f2c48a; }
 .tbl.is-pay { background: var(--orange); color: var(--green); animation: blink 1.4s ease-in-out infinite; }
@@ -74,6 +80,7 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--paper); font-size
   background: #fff; border: 2px dashed rgb(9 50 29 / 0.2); text-align: center; break-inside: avoid;
 }
 .qrcard > img { width: 70px; }
+.qrcard > .light-logo { width: 86px; height: 76px; }
 .qrcard b { font: 400 1.6rem/1 var(--display); color: var(--green); }
 .qrcard span { font-size: var(--step--1); font-weight: 600; }
 .qrcard small { font-size: 0.7rem; color: var(--ink-soft); }
@@ -110,6 +117,14 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--paper); font-size
   .adm-side nav { display: flex; flex-wrap: wrap; }
   .adm-note { display: none; }
   .kanban, .split { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .payq-item { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 14px; }
+  .payq-item > .btn { grid-column: 1 / -1; }
+  .payq-item > b { font-size: 1.25rem; }
+  .payq-item div { min-width: 0; }
+  .table-detail > .btn { white-space: normal; }
 }
 
 /* In mã QR: chỉ in các thẻ, 3 thẻ một hàng */

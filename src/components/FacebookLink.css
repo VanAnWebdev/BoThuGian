@@ -1,0 +1,5 @@
+.facebook-float { position: absolute; top: 20px; right: 20px; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; color: #fff; background: #0866ff; text-decoration: none; }
+.facebook-float svg { width: 28px; height: 28px; }
+.facebook-float:hover { background: #0753ce; }
+.facebook-float:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+.facebook-float span { display: none; }

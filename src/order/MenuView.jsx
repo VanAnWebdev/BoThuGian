@@ -3,6 +3,8 @@ import { useMenu, categories } from '../shared/menuData.js'
 import { addItem, setQty, qtyOf } from '../shared/logic.js'
 import { formatPrice } from '../data/menu.js'
 import Stepper from './Stepper.jsx'
+import LightLogo from '../shared/LightLogo.jsx'
+import { dishPhoto } from '../shared/menuPhotos.js'
 
 export default function MenuView({ cart, setCart, flash }) {
   const items = useMenu()
@@ -24,7 +26,9 @@ export default function MenuView({ cart, setCart, flash }) {
   }, [])
   // Chip của nhóm đang xem luôn nằm trong tầm mắt
   useEffect(() => {
-    chips.current?.querySelector(`[data-cat="${active}"]`)?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' })
+    const nav = chips.current
+    const chip = nav?.querySelector(`[data-cat="${active}"]`)
+    if (chip) nav.scrollTo({ left: chip.offsetLeft - (nav.clientWidth - chip.clientWidth) / 2, behavior: 'smooth' })
   }, [active])
 
   const add = (it) => {
@@ -52,23 +56,33 @@ export default function MenuView({ cart, setCart, flash }) {
             <ul>
               {list.map((it) => {
                 const q = qtyOf(cart, it.id)
+                const photo = dishPhoto(it)
                 return (
                   <li key={it.id} className={`dish${it.available ? '' : ' is-out'}`}>
-                    {it.img && <img src={it.img} alt="" width="72" height="72" loading="lazy" />}
+                    <div className={`dish-photo${photo ? '' : ' is-placeholder'}`}>
+                      {photo?.viewBox ? <svg viewBox={photo.viewBox} preserveAspectRatio="xMidYMid slice" role="img" aria-label={it.name}>
+                        <image href={photo.src} width={photo.width || 1100} height={photo.height || 1557} />
+                      </svg> : photo ? <img src={photo.src} style={{ objectFit: photo.fit || 'cover' }} alt={it.name} width="240" height="180" loading="lazy" />
+                        : <><LightLogo label="" /><span>Ảnh món đang cập nhật</span></>}
+                      {photo?.caption && <span className="dish-photo-caption">{photo.caption}</span>}
+                      {q > 0 && <span className="dish-qty num" aria-label={`Đã chọn ${q}`}>{q}</span>}
+                    </div>
                     <div className="dish-info">
                       <h3>{it.name}</h3>
                       {(it.tag || it.note) && (
                         <p>{it.tag && <span className="tag">{it.tag}</span>}{it.tag && it.note && ' · '}{it.note}</p>
                       )}
-                      <b className="price num">{formatPrice(it.price)}đ{it.unit}</b>
                     </div>
-                    {!it.available ? (
-                      <span className="out">Hết món</span>
-                    ) : q ? (
-                      <Stepper value={q} onChange={(n) => setCart(setQty(cart, it.id, n))} label={it.name} />
-                    ) : (
-                      <button type="button" className="add" onClick={() => add(it)} aria-label={`Thêm ${it.name}`}>+</button>
-                    )}
+                    <div className="dish-bottom">
+                      <b className="price num">{formatPrice(it.price)}đ{it.unit && <small>{it.unit}</small>}</b>
+                      {!it.available ? (
+                        <span className="out">Hết món</span>
+                      ) : q ? (
+                        <Stepper value={q} onChange={(n) => setCart(setQty(cart, it.id, n))} label={it.name} />
+                      ) : (
+                        <button type="button" className="add" onClick={() => add(it)} aria-label={`Thêm ${it.name}`}>+</button>
+                      )}
+                    </div>
                   </li>
                 )
               })}

@@ -40,7 +40,6 @@ export default function NemChua() {
   return (
     <section id="nem-chua" className="nem" ref={root} aria-labelledby="nem-title">
       <header className="nem-head wrap">
-        <p className="nem-kicker">Món đinh của quán</p>
         <h2 id="nem-title">Đặc sản xứ Quảng</h2>
         <p className="lead">Da bò tơ Duy Xuyên, Quảng Nam, gói trong vỏ bắp, ủ chua tự nhiên theo cách làm của người miền Trung.</p>
       </header>
@@ -48,6 +47,7 @@ export default function NemChua() {
         <figure className="nem-dish" data-cursor="Thử nem!">
           <img src="/images/nem-chua/dia-nem.webp" alt="Nem chua bò tơ gói trong vỏ bắp, bày trên mẹt tre với ớt và chanh" width="1400" height="1553" loading="lazy" />
           <Sticker className="nem-sticker" text={`BEST SELLER • ${formatPrice(price)}Đ • `} />
+          <img className="nem-mascot" src="/images/mascot/cam-nem.webp" alt="" width="320" height="520" loading="lazy" />
         </figure>
 
         <div className="nem-text">
@@ -61,7 +61,6 @@ export default function NemChua() {
           </ul>
           <p className="nem-price num">{formatPrice(price)}đ</p>
           <Btn href="#dat-ban" data-cursor="Đặt bàn">Đặt bàn thử nem</Btn>
-          <img className="nem-mascot" src="/images/mascot/cam-nem.webp" alt="" width="320" height="520" loading="lazy" />
         </div>
       </div>
 

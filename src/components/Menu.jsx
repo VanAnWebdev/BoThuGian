@@ -1,13 +1,15 @@
 import { useRef } from 'react'
 import { gsap, useGSAP, reduced } from '../lib/motion.js'
 import { menu } from '../data/menu.js'
-import { pageImg } from '../data/menuPages.js'
+import { seedMenu } from '../shared/menuData.js'
+import MenuSheet from './MenuSheet.jsx'
 import { Btn } from './ui.jsx'
 import './Menu.css'
 
 const dishes = menu.filter((g) => g.id !== 'do-uong').reduce((n, g) => n + g.items.length, 0)
 // Bốn trang menu in làm "mặt tiền" cho trang thực đơn
-const covers = [[12, 'Sườn bò nướng'], [19, 'Set nhúng lẩu 2 ngăn'], [4, 'Nem chua bò tơ'], [21, 'Lẩu bò nội tâm']]
+const allItems = seedMenu()
+const covers = ['khai-vi', 'goi', 'chien-xao', 'ham-um'].map(id => ({ ...menu.find(g => g.id === id), items: allItems.filter(it => it.cat === id).slice(0, 4) }))
 
 // Trang chủ chỉ giới thiệu; thực đơn đầy đủ nằm ở trang riêng /thuc-don/
 export default function Menu() {
@@ -40,8 +42,8 @@ export default function Menu() {
           <img className="mt-mascot" src="/images/mascot/viet-mon.webp" alt="" width="349" height="520" loading="lazy" />
         </div>
         <a className="mt-pages" href="/thuc-don/" aria-label="Mở trang thực đơn" data-cursor="Xem menu">
-          {covers.map(([n, alt]) => (
-            <img key={n} className="mt-page" src={pageImg(n)} alt={`Trang menu: ${alt}`} width="1100" height="1556" loading="lazy" />
+          {covers.map((g, i) => (
+            <div key={g.id} className="mt-page"><MenuSheet name={g.name} items={g.items} dark={i % 2 === 1} compact /></div>
           ))}
         </a>
       </div>

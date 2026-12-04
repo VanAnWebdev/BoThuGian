@@ -4,6 +4,7 @@ import { brand } from '../data/brand.js'
 import { openStatus, bookingDays, slotsFor, isBookable } from '../lib/hours.js'
 import { Btn, Split } from './ui.jsx'
 import './Booking.css'
+import FacebookLink from './FacebookLink.jsx'
 
 export default function Booking() {
   const root = useRef(null)
@@ -77,7 +78,8 @@ export default function Booking() {
           <a className="book-dir" href={brand.maps} target="_blank" rel="noreferrer">Mở chỉ đường trên Google Maps →</a>
         </div>
 
-        <div className="book-card">
+        <div className="book-card" id="dat-ban-form">
+          <FacebookLink />
           <img className="book-mascot" src="/images/mascot/moi-vao.webp" alt="" width="372" height="520" loading="lazy" />
           {message ? (
             <div className="book-done" role="status">

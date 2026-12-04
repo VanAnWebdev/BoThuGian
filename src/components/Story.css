@@ -1,5 +1,6 @@
 .story { background: var(--cream); }
 .story-inner {
+  position: relative;
   min-height: 100svh;
   display: grid; align-content: center; gap: clamp(24px, 4vw, 48px);
   padding-block: calc(var(--nav-h) + 24px) 48px;
@@ -25,6 +26,8 @@
   background: var(--green);
 }
 .story-fig img { width: 100%; height: 100%; object-fit: cover; }
+.story-fig svg { width: 100%; height: 100%; display: block; }
+.story-mascot { position: absolute; right: 0; bottom: 14px; width: clamp(90px, 10vw, 140px); height: auto; transform: scaleX(-1); pointer-events: none; z-index: 2; }
 .story-word {
   grid-column: 1; align-self: end;
   font-size: clamp(4rem, 2rem + 8vw, 9rem); line-height: 1.1;
@@ -39,4 +42,5 @@
   .story-word { grid-column: 1; }
   .story-desc { grid-column: 1; margin-top: 16px; }
   .story-bar { display: none; }
+  .story-mascot { position: static; justify-self: end; width: 110px; margin-top: -24px; }
 }

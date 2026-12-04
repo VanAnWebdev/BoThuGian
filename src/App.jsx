@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { ScrollTrigger, staticMode } from './lib/motion.js'
+import { ScrollTrigger, staticMode, introDone, lenis } from './lib/motion.js'
 import Intro from './components/Intro.jsx'
 import Cursor from './components/Cursor.jsx'
 import Nav from './components/Nav.jsx'
@@ -11,6 +11,7 @@ import NemChua from './components/NemChua.jsx'
 import Space from './components/Space.jsx'
 import Menu from './components/Menu.jsx'
 import Booking from './components/Booking.jsx'
+import Offers from './components/Offers.jsx'
 import Footer from './components/Footer.jsx'
 
 export default function App() {
@@ -20,8 +21,26 @@ export default function App() {
     if (staticMode) document.querySelectorAll('img[loading="lazy"]').forEach((img) => (img.loading = 'eager'))
     const refresh = () => ScrollTrigger.refresh()
     document.fonts?.ready.then(refresh)
-    window.addEventListener('load', refresh)
-    return () => window.removeEventListener('load', refresh)
+    // Cross-page booking links must land on the form after React/intro/pinned layout is ready.
+    let mounted = true
+    const openBookingForm = () => {
+      if (!mounted || location.hash !== '#dat-ban-form') return
+      refresh()
+      requestAnimationFrame(() => {
+        if (!mounted) return
+        const form = document.getElementById('dat-ban-form')
+        if (!form) return
+        if (lenis) lenis.scrollTo(form, { offset: -96, immediate: true, force: true })
+        else form?.scrollIntoView({ block: 'start' })
+        form.querySelector('input')?.focus({ preventScroll: true })
+      })
+    }
+    openBookingForm()
+    Promise.all([introDone, document.fonts?.ready]).then(openBookingForm)
+    const loaded = () => { refresh(); openBookingForm() }
+    window.addEventListener('load', loaded)
+    window.addEventListener('hashchange', openBookingForm)
+    return () => { mounted = false; window.removeEventListener('load', loaded); window.removeEventListener('hashchange', openBookingForm) }
   }, [])
 
   return (
@@ -37,6 +56,7 @@ export default function App() {
         <NemChua />
         <Space />
         <Menu />
+        <Offers />
         <Booking />
       </main>
       <Footer />

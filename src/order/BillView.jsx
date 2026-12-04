@@ -23,13 +23,25 @@ export default function BillView({ table, bill }) {
 
   return (
     <div className="page">
-      <h1>Đơn của bàn</h1>
+      <div className="order-success">
+        <img src="/images/mascot/bung-mon.webp" alt="Bò đầu bếp bưng món" width="160" height="160" />
+        <span className="success-check" aria-hidden="true">✓</span>
+        <h1>Gọi món thành công!</h1>
+        <p>Quán đã nhận đơn của bàn {String(table).padStart(2, '0')}. Bạn thư giãn một chút, quán chuẩn bị món nhé.</p>
+      </div>
       {bill.status === 'pay_requested' && (
         <button type="button" className="notice" onClick={() => go(`pay/${bill.method}`)}>
           Đã gọi thanh toán · {METHOD[bill.method]} <span>Xem →</span>
         </button>
       )}
 
+      <div className="actions bill-actions">
+        <button type="button" className="btn btn--ghost" onClick={() => go('menu')}>Gọi thêm món</button>
+        {bill.status !== 'pay_requested' && (
+          <button type="button" className="btn" onClick={() => go('pay')} disabled={!total}>Gọi thanh toán</button>
+        )}
+      </div>
+      <h2>Chi tiết đơn của bàn</h2>
       <ol className="orders">
         {mine.map((o, i) => (
           <li key={o.id} className={`order is-${o.status}`}>
@@ -57,12 +69,6 @@ export default function BillView({ table, bill }) {
         <b className="num">{formatPrice(total)}đ</b>
       </div>
       <p className="fine">Giá chưa gồm VAT.</p>
-      <div className="actions">
-        <button type="button" className="btn btn--ghost" onClick={() => go('menu')}>Gọi thêm món</button>
-        {bill.status !== 'pay_requested' && (
-          <button type="button" className="btn" onClick={() => go('pay')} disabled={!total}>Gọi thanh toán</button>
-        )}
-      </div>
     </div>
   )
 }

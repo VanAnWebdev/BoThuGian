@@ -1,0 +1,14 @@
+.offers { padding-block: clamp(64px, 8vw, 120px); }
+.offers-inner { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(28px, 5vw, 72px); padding: clamp(28px, 5vw, 64px); border: 2px solid var(--green); border-radius: 32px; background: var(--paper); }
+.offers-copy { display: grid; gap: 20px; justify-items: start; }
+.offers-kicker { font-weight: 700; color: var(--orange-ink); }
+.offers-copy h2 { font-size: var(--step-3); line-height: 1.15; }
+.offers-copy .lead { font-size: var(--step-0); max-width: 30em; }
+.offers-banners { min-width: 0; }
+.offers-banners figure { margin: 0; }
+.offers-banners img { width: 100%; height: auto; border-radius: 22px; }
+.offers-coming { min-height: 360px; display: grid; align-content: center; justify-items: center; gap: 24px; padding: 32px; text-align: center; background: var(--green); color: var(--cream); border-radius: 22px; }
+.offers-coming > span { color: var(--orange); font-size: 3rem; line-height: 1; }
+.offers-coming p { font: 400 clamp(1.8rem, 3vw, 3rem)/1.3 var(--display); }
+.offers-coming small { color: var(--on-green-soft); font-size: .75rem; }
+@media(max-width: 760px) { .offers-inner { grid-template-columns: 1fr; border-radius: 24px; } .offers-coming { min-height: 280px; padding: 24px; } }

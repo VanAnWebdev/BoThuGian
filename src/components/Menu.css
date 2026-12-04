@@ -16,7 +16,7 @@
   transition: background-color 0.2s, color 0.2s;
 }
 .mt-cats a:hover { background: var(--orange); color: var(--green); }
-.mt-mascot { position: absolute; right: 0; bottom: -24px; width: clamp(110px, 11vw, 160px); height: auto; pointer-events: none; }
+.mt-mascot { position: static; justify-self: end; width: clamp(110px, 11vw, 160px); height: auto; pointer-events: none; }
 
 /* Bốn trang menu xếp chồng, xoè ra khi rê chuột */
 .mt-pages { position: relative; display: block; height: clamp(420px, 44vw, 620px); }

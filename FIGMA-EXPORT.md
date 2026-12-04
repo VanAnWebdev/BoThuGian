@@ -16,7 +16,6 @@ Gọi món — khung rộng 390px:
 
 | Frame | URL |
 | --- | --- |
-| Quét QR / nhập bàn | `https://bothugian.vercel.app/order/` |
 | Thực đơn bàn 01 | `https://bothugian.vercel.app/order/?ban=1` |
 | Giỏ món | `https://bothugian.vercel.app/order/?ban=1&demo=cart` |
 | Giỏ trống | `https://bothugian.vercel.app/order/?ban=1&demo=cart-empty` |

@@ -17,7 +17,7 @@
 .hero-inner {
   position: relative;
   display: grid; justify-items: center; gap: 24px;
-  padding-block: clamp(48px, 8vw, 120px);
+  padding-block: 24px clamp(40px, 5vw, 72px);
   text-align: center;
 }
 .hero h1 {
@@ -25,6 +25,8 @@
   color: var(--cream); text-shadow: 0 4px 24px rgb(0 0 0 / 0.35);
 }
 .hero-line { display: block; }
+.hero-mascot-crop { width: clamp(220px, 26vw, 350px); height: clamp(220px, 26vw, 350px); overflow: hidden; margin-bottom: -12px; border-bottom: 3px solid var(--orange); border-radius: 0 0 45% 45%; }
+.hero-mascot-crop img { display: block; width: 100%; height: auto; }
 .hero-lede { max-width: 36em; font-size: var(--step-1); line-height: 1.5; color: var(--cream); }
 .hero-lede .is-open { color: #9be3ac; font-weight: 700; }
 .hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
@@ -65,7 +67,9 @@
 @media (max-width: 760px) {
   .tvc-close { top: -54px; right: 0; }
   /* mỗi vế slogan ~10 lần cỡ chữ: chia theo bề ngang màn hình để luôn 2 dòng */
-  .hero h1 { font-size: clamp(1.6rem, calc((100vw - 2 * var(--m)) / 10.6), 3.6rem); }
+  .hero h1 { font-size: clamp(1.45rem, calc((100vw - 2 * var(--m)) / 13), 3.6rem); }
   .hero-lede { font-size: var(--step-0); }
-  .hero-stats { gap: 12px 28px; }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 520px; }
+  .hero-stats dd { font-size: clamp(1.8rem, 7vw, 2.8rem); }
+  .hero-stats dt { font-size: .65rem; }
 }

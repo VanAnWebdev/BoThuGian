@@ -58,7 +58,8 @@ export default function Signature() {
     <section id="mon-ngon" className="sig" ref={root} aria-labelledby="sig-title">
       <header className="sig-head wrap">
         <h2 id="sig-title">Món phải thử</h2>
-        <p className="lead">Những món mang nhãn Best seller và Must try trên thực đơn của quán.</p>
+        <p className="lead">Lần đầu ghé quán? Thử ngay những món bò được khách nhà mình yêu thích, rồi tìm món ngon của riêng bạn nhé!</p>
+        <img className="sig-mascot" src="/images/mascot/cam-chao.webp" alt="" width="344" height="520" loading="lazy" />
       </header>
 
       {signature.map((d, i) => (

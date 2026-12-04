@@ -8,12 +8,12 @@ const steps = [
     word: 'Tươi',
     // Câu viết lại để không nghe như quán chỉ bán lẩu — cần quán duyệt
     text: 'Bò tơ tươi về mỗi ngày, không trữ đông. Từ đó quán chế biến thành đủ món: nướng, xào, hấp, um, nhúng, lẩu, để mỗi lần ghé bạn lại có món bò mới để thử.',
-    img: '/images/anh/bo-tuoi-thot.webp', w: 880, h: 1100, alt: 'Tảng bò tươi đặt trên thớt gỗ cùng rau củ',
+    img: '/images/anh/bo-tuoi-ro-net.webp', w: 1122, h: 1402, alt: 'Thớt bò tơ thái lát cùng rau nhúng, ảnh minh họa xử lý lại từ ảnh menu của quán',
   },
   {
     word: 'Chill',
     text: 'Có những ngày, điều mình cần chỉ đơn giản là một bữa ăn ngon, một không gian xanh mát và vài người bạn để cùng trò chuyện. Ngồi xuống, gọi vài món bò yêu thích, thưởng thức món ngon và tận hưởng những phút giây thật thoải mái bên nhau.',
-    img: '/images/khong-gian/an-quay-quan.webp', w: 1200, h: 1300, alt: 'Nhóm khách ngồi quây quần ăn uống trong sân vườn của quán',
+    img: '/images/feedback2/gia-dinh.webp', w: 1500, h: 1125, alt: 'Nhóm khách ngồi quây quần ăn uống trong sân vườn của quán',
   },
   {
     word: 'Tâm',
@@ -86,13 +86,14 @@ export default function Story() {
           {steps.map((s) => (
             <article className="story-step" key={s.word}>
               <figure className="story-fig">
-                <img src={s.img} alt={s.alt} width={s.w} height={s.h} loading="lazy" />
+                {s.viewBox ? <svg viewBox={s.viewBox} role="img" aria-label={s.alt} preserveAspectRatio="xMidYMid slice"><image href={s.img} width={s.w} height={s.h} /></svg> : <img src={s.img} alt={s.alt} width={s.w} height={s.h} loading="lazy" />}
               </figure>
               <h3 className="story-word">{s.word}</h3>
               <p className="story-desc lead">{s.text}</p>
             </article>
           ))}
         </div>
+        <img className="story-mascot" src="/images/mascot/like.webp" alt="" width="345" height="520" loading="lazy" />
       </div>
     </section>
   )

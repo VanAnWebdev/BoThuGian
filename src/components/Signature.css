@@ -1,6 +1,8 @@
 .sig { padding-block: clamp(96px, 12vw, 180px) clamp(48px, 6vw, 96px); }
-.sig-head { display: grid; gap: 16px; max-width: 1440px; margin-bottom: clamp(48px, 6vw, 96px); }
-.sig-head .lead { max-width: 34em; }
+.sig-head { position: relative; display: grid; grid-template-columns: minmax(0, 690px) 150px; column-gap: 36px; row-gap: 16px; align-items: center; justify-content: start; min-height: 200px; margin-bottom: clamp(48px, 6vw, 96px); }
+.sig-head h2, .sig-head .lead { grid-column: 1; }
+.sig-mascot { grid-column: 2; grid-row: 1 / 3; width: 150px; height: auto; }
+.sig-head .lead { max-width: 30em; }
 
 .sig-row {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -33,6 +35,9 @@
 .sig-link:hover::after { transform: scaleX(1); }
 
 @media (max-width: 960px) {
+  .sig-head { grid-template-columns: minmax(0, 1fr) 105px; column-gap: 16px; }
+  .sig-head h2 { grid-column: 1 / -1; }
+  .sig-mascot { grid-row: 2; width: 105px; }
   .sig-row { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .sig-row.is-flip .sig-visual { order: 0; }
   .sig-visual { width: min(86%, 420px); }

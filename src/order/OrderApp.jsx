@@ -27,7 +27,10 @@ export default function OrderApp() {
   const settings = useSettings()
   const table = Number(new URLSearchParams(location.search).get('ban'))
   const valid = Number.isInteger(table) && table >= 1 && table <= settings.tables
-  if (!valid) return <NoTable max={settings.tables} />
+  useEffect(() => {
+    if (!valid) location.replace('/thuc-don/')
+  }, [valid])
+  if (!valid) return null
   return <TableApp table={table} />
 }
 
@@ -79,21 +82,6 @@ function TableApp({ table }) {
         </button>
       )}
       <p className={`toast${toast ? ' is-on' : ''}`} role="status" aria-live="polite">{toast}</p>
-    </div>
-  )
-}
-
-function NoTable({ max }) {
-  const [n, setN] = useState('')
-  return (
-    <div className="app notable">
-      <img src="/images/logo.webp" alt="Bò Thư Giãn" width="560" height="493" />
-      <h1>Quét mã QR trên bàn để gọi món</h1>
-      <p>Mỗi bàn có một mã QR riêng. Nếu không quét được, nhập số bàn của bạn:</p>
-      <form onSubmit={(e) => (e.preventDefault(), (location.search = `?ban=${n}`))}>
-        <input type="number" min="1" max={max} required value={n} onChange={(e) => setN(e.target.value)} placeholder={`1 – ${max}`} aria-label="Số bàn" />
-        <button className="btn" type="submit">Vào bàn</button>
-      </form>
     </div>
   )
 }

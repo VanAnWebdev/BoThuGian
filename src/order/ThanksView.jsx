@@ -3,6 +3,7 @@ import { submitFeedback, closeTable } from '../shared/actions.js'
 import { formatPrice } from '../data/menu.js'
 import { brand } from '../data/brand.js'
 import { go } from './OrderApp.jsx'
+import LightLogo from '../shared/LightLogo.jsx'
 
 const TAGS = ['Món ngon', 'Bò tươi', 'Phục vụ nhanh', 'Nhân viên dễ thương', 'Không gian chill', 'Giá hợp lý']
 const LABELS = ['', 'Chưa hài lòng', 'Tạm được', 'Ổn', 'Ngon', 'Tuyệt vời']
@@ -24,7 +25,7 @@ export default function ThanksView({ table, bill }) {
   if (sent || !bill || bill.feedbackDone) {
     return (
       <div className="thanks">
-        <img src="/images/logo.webp" alt="" width="560" height="493" />
+        <LightLogo />
         <h1>Cảm ơn bạn!</h1>
         <p>Góp ý của bạn giúp quán làm tốt hơn mỗi ngày. Hẹn gặp lại ở 128 Tố Hữu nhé.</p>
         <a className="btn" href="/#dat-ban">Đặt bàn lần sau</a>

@@ -22,7 +22,6 @@ export default function Footer({ home = true }) {
           <a href={brand.maps} target="_blank" rel="noreferrer">Google Maps</a>
         </nav>
       </div>
-      <img className="foot-mascot" src="/images/mascot/like.webp" alt="" width="333" height="520" loading="lazy" />
       <p className="foot-copy wrap">© {new Date().getFullYear()} {brand.name}</p>
     </footer>
   )

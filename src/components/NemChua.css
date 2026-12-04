@@ -5,7 +5,7 @@
   gap: clamp(40px, 6vw, 112px); align-items: center;
 }
 .nem-dish { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: visible; }
-.nem-dish img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); }
+.nem-dish > img:not(.nem-mascot) { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); }
 .nem-sticker { position: absolute; width: 132px; right: -5%; top: -5%; }
 
 .nem-text { display: grid; gap: 20px; justify-items: start; }
@@ -25,10 +25,11 @@
 .nem-kicker { font-weight: 700; color: var(--orange-ink); }
 .nem-text { position: relative; }
 .nem-text h3 { font-size: var(--step-3); }
-.nem-mascot { position: absolute; right: -2%; bottom: -10px; width: clamp(110px, 12vw, 170px); height: auto; pointer-events: none; }
+.nem-dish > .nem-mascot { position: absolute; left: -16px; bottom: -14px; width: clamp(145px, 16vw, 210px); height: auto; border-radius: 0; pointer-events: none; filter: drop-shadow(0 10px 12px rgb(0 0 0 / .16)); }
 
 @media (max-width: 960px) {
   .nem-top { grid-template-columns: minmax(0, 1fr); }
   .nem-dish { width: min(100%, 520px); }
   .nem-sticker { width: 96px; right: -2%; }
+  .nem-dish > .nem-mascot { left: -8px; bottom: -10px; width: clamp(145px, 32vw, 180px); }
 }

@@ -1,0 +1,44 @@
+.menu-sheet { --sheet-bg: var(--cream); --sheet-ink: var(--green); background: var(--sheet-bg); color: var(--sheet-ink); border-radius: 20px; overflow: hidden; box-shadow: 0 16px 48px rgb(9 50 29 / .12); }
+.menu-sheet--dark { --sheet-bg: var(--green); --sheet-ink: var(--cream); }
+.menu-sheet-head { display: flex; align-items: center; gap: 18px; padding: 24px 28px; background: var(--green); color: var(--cream); }
+.menu-sheet-head > img { width: 88px; height: 88px; object-fit: contain; }
+.menu-sheet-head p { color: var(--orange); font-weight: 700; margin-bottom: 3px; }
+.menu-sheet-head h2 { color: var(--cream); font-size: clamp(1.6rem, 2.5vw, 2.5rem); line-height: 1.2; }
+.menu-sheet-list { padding: 12px 26px; }
+.menu-sheet-dish { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 22px; align-items: center; padding: 18px 0; border-bottom: 1px solid color-mix(in srgb, var(--sheet-ink) 20%, transparent); min-height: 154px; }
+.menu-sheet-dish:last-child { border-bottom: 0; }
+.menu-sheet-dish--text { grid-template-columns: 1fr; min-height: 100px; }
+.menu-sheet-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 18px; }
+.menu-sheet-photo > img, .menu-sheet-photo > svg { width: 100%; height: 100%; display: block; }
+.menu-sheet-photo small { position: absolute; inset: auto 0 0; font-size: 9px; padding: 4px; background: var(--cream); color: var(--green); text-align: center; }
+.menu-sheet-description { display: grid; gap: 8px; min-width: 0; }
+.menu-sheet-description h3 { font: 700 clamp(.95rem, 1.3vw, 1.2rem)/1.35 var(--sans); text-transform: uppercase; color: var(--sheet-ink); }
+.menu-sheet-description p { font-size: .8rem; line-height: 1.55; }
+.menu-sheet-price { display: block; font-size: 1.2rem; color: var(--orange-ink); text-align: right; margin-top: 6px; white-space: nowrap; }
+.menu-sheet--dark .menu-sheet-price { color: var(--orange); }
+.menu-sheet-price span { font-size: .75em; margin-left: 3px; }
+.menu-sheet-tag { font: 700 .6rem/1.2 var(--sans); padding: 4px 8px; border-radius: 5px; background: var(--orange); color: var(--green); text-transform: uppercase; width: fit-content; }
+.menu-sheet-footer { display: flex; align-items: end; justify-content: space-between; padding: 0 24px 20px; gap: 12px; }
+.menu-sheet-footer > span { font-size: .65rem; opacity: .75; padding-bottom: 8px; }
+.menu-sheet-footer img { width: 64px; height: auto; }
+.menu-sheet--compact { pointer-events: none; }
+.menu-sheet--compact .menu-sheet-head { padding: 16px; gap: 12px; }
+.menu-sheet--compact .menu-sheet-head > img { width: 60px; height: 60px; }
+.menu-sheet--compact .menu-sheet-head h2 { font-size: 1.4rem; }
+.menu-sheet--compact .menu-sheet-head p { font-size: .7rem; }
+.menu-sheet--compact .menu-sheet-list { padding: 4px 16px; }
+.menu-sheet--compact .menu-sheet-dish { min-height: 112px; gap: 12px; padding: 12px 0; }
+.menu-sheet--compact .menu-sheet-description h3 { font-size: .65rem; }
+.menu-sheet--compact .menu-sheet-description p { font-size: .55rem; }
+.menu-sheet--compact .menu-sheet-price { font-size: .85rem; }
+.menu-sheet--compact .menu-sheet-tag { font-size: .45rem; }
+.menu-sheet--compact .menu-sheet-footer img { width: 45px; }
+@media(max-width: 600px) {
+  .menu-sheet-list { padding-inline: 18px; }
+  .menu-sheet-head { padding: 20px; }
+  .menu-sheet-head > img { width: 72px; height: 72px; }
+  .menu-sheet-dish { gap: 16px; min-height: 150px; padding-block: 20px; }
+  .menu-sheet-description h3 { font-size: .88rem; }
+  .menu-sheet-description p { font-size: .72rem; }
+  .menu-sheet-price { font-size: 1rem; }
+}

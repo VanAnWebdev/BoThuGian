@@ -1,19 +1,14 @@
 import { useRef } from 'react'
 import { gsap, useGSAP, introDone, reduced, countUp } from '../lib/motion.js'
-import { openStatus } from '../lib/hours.js'
 import { brand } from '../data/brand.js'
-import { menu } from '../data/menu.js'
 import { Btn, Split } from './ui.jsx'
 import './Hero.css'
 
-const dishes = menu.filter((g) => g.id !== 'do-uong').reduce((n, g) => n + g.items.length, 0)
 // Màn hình dọc dùng bản video cắt dọc cho đỡ mất khung hình
 const portrait = typeof matchMedia !== 'undefined' && matchMedia('(max-aspect-ratio: 4/5)').matches
 
 export default function Hero() {
   const root = useRef(null)
-  const tvc = useRef(null)
-  const status = openStatus()
   const v = brand.video
   const loop = portrait ? v.loopPortrait : v.loop
 
@@ -46,6 +41,7 @@ export default function Hero() {
       </div>
 
       <div className="hero-inner wrap">
+        <div className="hero-mascot-crop"><img src="/images/mascot/moi-vao.webp" alt="" width="372" height="520" fetchPriority="high" /></div>
         <h1>
           <span className="sr-only">{brand.name}: </span>
           {/* Mỗi vế slogan một dòng; dính hai từ cuối để không ngắt "tử / tế" */}
@@ -56,30 +52,19 @@ export default function Hero() {
           ))}
         </h1>
         <p className="hero-lede">
-          Bò tơ tươi về mỗi ngày, chế biến thành đủ món nướng, xào, hấp, nhúng, lẩu. {brand.street}, {brand.city} ·{' '}
-          <span className={status.open ? 'is-open' : undefined}>{status.open ? 'Đang mở cửa' : `Mở ${brand.hours}`}</span>
+          Ghé Bò Thư Giãn, mình cùng ăn một bữa bò tơ đậm vị Việt, ngồi giữa khoảng xanh và thong thả chuyện trò. Một chỗ hẹn gần gũi để cả nhà, bạn bè cùng ăn ngon và thư giãn.
         </p>
         <div className="hero-ctas">
           <Btn href="#dat-ban" data-cursor="Đặt bàn">Đặt bàn ngay</Btn>
           <Btn href="/thuc-don/" className="btn--light">Xem thực đơn</Btn>
-          <button type="button" className="hero-play" data-cursor="Xem"
-            onClick={() => (tvc.current.showModal(), tvc.current.querySelector('video').play())}>
-            <i aria-hidden="true" />Xem TVC
-          </button>
         </div>
         <dl className="hero-stats">
           <div><dt>sao trên Google</dt><dd><b className="num" data-to="4.6" data-dec="1">4,6</b> <i className="star" /></dd></div>
-          <div><dt>đánh giá</dt><dd><b className="num" data-to={brand.reviews}>{brand.reviews}</b></dd></div>
-          <div><dt>món ăn</dt><dd><b className="num" data-to={dishes}>{dishes}</b></dd></div>
+          <div><dt>đánh giá</dt><dd><b className="num" data-to="450">450</b>+</dd></div>
+          <div><dt>món ăn</dt><dd><b className="num" data-to="60">60</b>+</dd></div>
         </dl>
       </div>
 
-      <dialog ref={tvc} className="tvc" aria-label={`Video giới thiệu ${brand.name}`}
-        onClose={() => tvc.current.querySelector('video').pause()}
-        onClick={(e) => e.target === tvc.current && tvc.current.close()}>
-        <video src={v.src} poster={v.poster} controls playsInline preload="none" />
-        <button type="button" className="tvc-close" onClick={() => tvc.current.close()} aria-label="Đóng video">×</button>
-      </dialog>
     </section>
   )
 }

@@ -4,6 +4,7 @@ import { useMenu, categories, seedMenu, resetMenu } from '../shared/menuData.js'
 import { formatPrice } from '../data/menu.js'
 import { validateDish } from './menuForm.js'
 import { demo } from '../shared/demo.js'
+import { dishPhoto } from '../shared/menuPhotos.js'
 import './menu-admin.css'
 
 const TAGS = ['', 'Best seller', 'Must try', 'Đặc sản Gia Lai']
@@ -69,7 +70,7 @@ export default function MenuAdmin() {
           <caption className="sr-only">Danh sách món ăn và thao tác quản lý</caption>
           <thead><tr><th scope="col">Món ăn</th><th scope="col">Nhóm</th><th scope="col">Giá bán</th><th scope="col">Trạng thái</th><th scope="col"><span className="sr-only">Thao tác</span></th></tr></thead>
           <tbody>{shown.map((it) => <tr key={it.id}>
-            <td><div className="menu-dish"><DishImage src={it.img} /><div><b>{it.name}</b>{it.note && <p>{it.note}</p>}{it.tag && <span className="menu-tag">{it.tag}</span>}</div></div></td>
+            <td><div className="menu-dish"><DishImage item={it} /><div><b>{it.name}</b>{it.note && <p>{it.note}</p>}{it.tag && <span className="menu-tag">{it.tag}</span>}</div></div></td>
             <td data-label="Nhóm">{categories.find((c) => c.id === it.cat)?.name}</td>
             <td data-label="Giá bán" className="menu-price">{formatPrice(it.price)}đ{it.unit && <small>{it.unit}</small>}</td>
             <td><button type="button" className={`menu-availability${it.available ? '' : ' is-out'}`} aria-pressed={it.available} aria-label={`${it.name}: ${it.available ? 'đang phục vụ, bấm để báo hết' : 'tạm hết, bấm để mở bán'}`} onClick={() => toggle(it)}><span />{it.available ? 'Đang phục vụ' : 'Tạm hết'}</button></td>
@@ -83,10 +84,16 @@ export default function MenuAdmin() {
   )
 }
 
-function DishImage({ src }) {
+function DishImage({ item }) {
+  const photo = dishPhoto(item)
+  const src = photo?.src
   const [broken, setBroken] = useState(false)
   useEffect(() => setBroken(false), [src])
-  return <div className={`menu-thumb${!src || broken ? ' is-placeholder' : ''}`}><img src={src && !broken ? src : '/images/logo.webp'} alt="" loading="lazy" onError={() => setBroken(true)} /></div>
+  return <div className={`menu-thumb${!src || broken ? ' is-placeholder' : ''}`}>
+    {photo?.viewBox && !broken ? <svg viewBox={photo.viewBox} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <image href={src} width={photo.width || 1100} height={photo.height || 1557} />
+    </svg> : <img src={src && !broken ? src : '/images/logo.webp'} style={{ objectFit: photo?.fit || 'cover' }} alt="" loading="lazy" onError={() => setBroken(true)} />}
+  </div>
 }
 
 function DishEditor({ initial, onSave, onClose }) {
@@ -113,7 +120,7 @@ function DishEditor({ initial, onSave, onClose }) {
         <label>Đơn vị giá<input maxLength={30} placeholder="Ví dụ: / phần, / kg" {...field('unit')} /></label>
         <label className="editor-wide">Mô tả món<textarea rows={3} maxLength={300} placeholder="Nguyên liệu, cách chế biến hoặc lưu ý món cay…" {...field('note')} /></label>
         <label className="editor-wide">Đường dẫn ảnh<input placeholder="/images/… hoặc https://…" {...field('img')} /><small>Để trống nếu chưa có ảnh món.</small></label>
-        <div className="editor-preview editor-wide"><DishImage src={draft.img} /><span>{draft.name.trim() || 'Tên món'}<small>{Number(draft.price) > 0 ? `${formatPrice(Number(draft.price))}đ ${draft.unit}` : 'Chưa nhập giá'}</small></span></div>
+        <div className="editor-preview editor-wide"><DishImage item={draft} /><span>{draft.name.trim() || 'Tên món'}<small>{Number(draft.price) > 0 ? `${formatPrice(Number(draft.price))}đ ${draft.unit}` : 'Chưa nhập giá'}</small></span></div>
         <label className="editor-check editor-wide"><input type="checkbox" checked={draft.available} onChange={(e) => setDraft({ ...draft, available: e.target.checked })} />Đang phục vụ món này</label>
       </div>
       {error && <p className="editor-error" role="alert">{error}</p>}
